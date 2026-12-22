@@ -166,9 +166,22 @@ document.getElementById('pinList').innerHTML=filtered.map(p=>`<div class="task">
 }
 function selectPin(id){
 selected=places.find(p=>p.id===id);
-document.getElementById('detail').style.display='block';
+
+if(!selected)return;
+
+const detail=document.getElementById('detail');
+
 document.getElementById('detailTitle').textContent=selected.name;
 document.getElementById('detailDescription').textContent=selected.description;
+
+detail.style.display='block';
+
+setTimeout(()=>{
+detail.scrollIntoView({
+behavior:'smooth',
+block:'center'
+});
+},100);
 }
 function zoom(n){scale=Math.max(.8,Math.min(2.5,scale+n));document.getElementById('mapDrawing').style.transform=`scale(${scale})`}
 function resetZoom(){scale=1;document.getElementById('mapDrawing').style.transform='scale(1)'}
