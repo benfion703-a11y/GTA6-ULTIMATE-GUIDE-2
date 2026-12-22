@@ -279,33 +279,56 @@ return {region:"Région",secret:"Mission secrète",easter:"Easter egg",mystery:"
 }
 
 function renderPins(){
-const q=document.getElementById('search').value.toLowerCase();
-const cat=document.getElementById('category').value;
-const filtered=places.filter(p=>(p.name.toLowerCase().includes(q)||p.description.toLowerCase().includes(q))&&(cat==='all'||p.category===cat));
-const pins=document.getElementById('pins');
-pins.innerHTML='';
-document.getElementById('pinList').innerHTML='';
+  const q=document.getElementById('search').value.toLowerCase();
+  const cat=document.getElementById('category').value;
 
-filtered.forEach(p=>{
-const pin=document.createElement('button');
-pin.type='button';
-pin.className='pin';
-pin.style.left=p.x+'%';
-pin.style.top=p.y+'%';
-pin.setAttribute('aria-label',p.name);
-pin.addEventListener('click',()=>selectPin(p.id));
-pins.appendChild(pin);
+  const filtered=places.filter(p=>
+    (p.name.toLowerCase().includes(q) ||
+    p.description.toLowerCase().includes(q)) &&
+    (cat==='all'||p.category===cat)
+  );
 
-const line=document.createElement('div');
-line.className='item';
-const btn=document.createElement('button');
-btn.textContent='📍 '+p.name;
-btn.addEventListener('click',()=>selectPin(p.id));
-line.appendChild(btn);
-document.getElementById('pinList').appendChild(line);
-});
-if(!filtered.length)document.getElementById('pinList').textContent='Aucun repère trouvé.';
+  pinLayer.clearLayers();
+  document.getElementById('pinList').innerHTML='';
+
+  filtered.forEach(p=>{
+    const marker=L.circleMarker([
+      520-(p.y/100*520),
+      p.x/100*400
+    ],{
+      radius:8,
+      color:'#ffffff',
+      weight:3,
+      fillColor:'#e5222e',
+      fillOpacity:1
+    });
+
+    marker.addTo(pinLayer);
+    marker.bindPopup('<b>'+p.name+'</b>');
+    marker.on('click',()=>selectPin(p.id));
+
+    const line=document.createElement('div');
+    line.className='item';
+
+    const btn=document.createElement('button');
+    btn.textContent='📍 '+p.name;
+    btn.addEventListener('click',()=>{
+      gameMap.setView([
+        520-(p.y/100*520),
+        p.x/100*400
+      ],1.5);
+      selectPin(p.id);
+    });
+
+    line.appendChild(btn);
+    document.getElementById('pinList').appendChild(line);
+  });
+
+  if(!filtered.length){
+    document.getElementById('pinList').textContent='Aucun repère trouvé.';
+  }
 }
+  
 
 function makeCards(category,target){
 const container=document.getElementById(target);
