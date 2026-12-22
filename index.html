@@ -158,11 +158,54 @@ else [...document.querySelectorAll('nav button')].find(b=>b.getAttribute('onclic
 window.scrollTo(0,0);
 }
 function renderPins(){
-let q=document.getElementById('search').value.toLowerCase();
-let cat=document.getElementById('category').value;
-let filtered=places.filter(p=>(p.name.toLowerCase().includes(q)||p.description.toLowerCase().includes(q))&&(cat==='all'||p.category===cat));
-document.getElementById('pins').innerHTML=filtered.map(p=>`<button class="pin" style="left:${p.x}%;top:${p.y}%" aria-label="${p.name}" onclick="selectPin(${p.id})"></button>`).join('');
-document.getElementById('pinList').innerHTML=filtered.map(p=>`<div class="task"><button onclick="selectPin(${p.id})">${p.name}</button></div>`).join('')||'Aucun repère.';
+const q=document.getElementById('search').value.toLowerCase();
+const cat=document.getElementById('category').value;
+
+const filtered=places.filter(p=>
+(p.name.toLowerCase().includes(q) ||
+p.description.toLowerCase().includes(q)) &&
+(cat==='all' || p.category===cat)
+);
+
+const pins=document.getElementById('pins');
+pins.innerHTML='';
+
+filtered.forEach(p=>{
+const pin=document.createElement('button');
+pin.type='button';
+pin.className='pin';
+pin.style.left=p.x+'%';
+pin.style.top=p.y+'%';
+pin.textContent='';
+pin.setAttribute('aria-label',p.name);
+
+pin.addEventListener('click',function(e){
+e.preventDefault();
+e.stopPropagation();
+selectPin(p.id);
+});
+
+pins.appendChild(pin);
+});
+
+document.getElementById('pinList').innerHTML='';
+
+filtered.forEach(p=>{
+const line=document.createElement('div');
+line.className='task';
+
+const btn=document.createElement('button');
+btn.type='button';
+btn.textContent=p.name;
+btn.addEventListener('click',()=>selectPin(p.id));
+
+line.appendChild(btn);
+document.getElementById('pinList').appendChild(line);
+});
+
+if(filtered.length===0){
+document.getElementById('pinList').textContent='Aucun repère.';
+}
 }
 function selectPin(id){
 selected=places.find(p=>p.id===id);
