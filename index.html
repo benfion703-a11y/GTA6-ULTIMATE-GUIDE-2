@@ -33,6 +33,7 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 #mapViewport{
   height:520px;
+  width:100%;
   overflow:hidden;
   border-radius:16px;
   border:2px solid #c9b58d;
@@ -40,34 +41,34 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
   position:relative;
   box-shadow:0 8px 30px #0008;
 }
-#mapDrawing{
+
+#gameMap{
   width:100%;
   height:100%;
-  position:relative;
-  overflow:hidden;
   background:#a9d5df;
+  z-index:1;
 }
-.map-art{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
+
+.leaflet-container{
+  font-family:Arial,sans-serif;
 }
-.map-art svg{
-  width:100%;
-  height:100%;
-  display:block;
+
+.leaflet-popup-content-wrapper{
+  background:#171323;
+  color:white;
+  border:1px solid #ff3b9d;
+  border-radius:12px;
 }
-.land{
-  position:absolute;
-  color:#514936;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1.5px;
-  text-shadow:0 1px 2px #fff;
-  pointer-events:none;
+
+.leaflet-popup-tip{
+  background:#171323;
 }
-.pin{
+
+.leaflet-control-zoom a{
+  background:#171323!important;
+  color:white!important;
+  border-color:#49334f!important;
+}
   position:absolute;
   width:19px;
   height:19px;
