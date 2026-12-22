@@ -3,232 +3,197 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090812">
 <title>GTA VI Ultimate Guide</title>
 <style>
-:root{
---bg:#090812;
---panel:#151323;
---pink:#ff3b9d;
---cyan:#00e5e5;
---purple:#9355ff;
---white:#f7f4ff;
---muted:#aaa5bd;
-}
+:root{--bg:#090812;--panel:#171323;--pink:#ff3b9d;--cyan:#00e5e5;--muted:#aaa5bd}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--white);
-font-family:Arial,sans-serif;padding-bottom:85px;
-}
-header{
-height:235px;padding:24px 20px;
-background:linear-gradient(0deg,#090812 0%,transparent 75%),
-linear-gradient(120deg,#35104c,#a52b75,#151323);
-display:flex;flex-direction:column;justify-content:flex-end;
-}
-header small{color:#ffc4e8;letter-spacing:4px}
-header h1{font-size:37px;line-height:1;margin:12px 0}
-header h1 span{color:var(--pink)}
-header p{color:#eee;font-size:13px}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:80px}
+header{padding:35px 20px 25px;background:linear-gradient(130deg,#401044,#a32b72,#10101d)}
+header small{letter-spacing:4px;color:#ffd0ec}
+h1{font-size:34px;margin:12px 0}
+h1 span{color:var(--pink)}
 main{padding:16px}
-h2{font-size:21px;margin:20px 0 12px}
 .section{display:none}
 .section.active{display:block}
-.card{
-background:var(--panel);border:1px solid #302943;
-border-radius:15px;padding:17px;margin-bottom:12px;
-}
-.card h3{margin:0 0 8px;color:var(--cyan)}
-.card p{font-size:13px;color:var(--muted);line-height:1.5}
+h2{font-size:22px}
+.card{background:var(--panel);border:1px solid #352743;border-radius:15px;padding:16px;margin:12px 0}
+.card h3{color:var(--cyan);margin-top:0}
+p{color:var(--muted);font-size:14px;line-height:1.5}
+button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px;font-weight:bold}
+input,select{width:100%;padding:13px;background:#171323;color:white;border:1px solid #49334f;border-radius:10px;margin:7px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{
-background:linear-gradient(140deg,#20162f,#11101c);
-border:1px solid #382648;border-radius:14px;
-padding:17px 12px;min-height:105px;
-}
-.tile strong{display:block;margin-top:12px;font-size:14px}
-.tile span{font-size:25px}
-button{
-border:0;background:var(--pink);color:white;
-padding:12px 16px;border-radius:10px;font-weight:bold;
-cursor:pointer;
-}
-button.secondary{background:#302943}
-input{
-width:100%;padding:14px;border-radius:10px;
-border:1px solid #40334e;background:#151323;
-color:white;margin-bottom:14px;font-size:15px;
-}
-nav{
-position:fixed;bottom:0;left:0;right:0;
-background:#100e1c;border-top:1px solid #382943;
-display:flex;justify-content:space-around;padding:10px 2px;
-z-index:10;
-}
-nav button{
-background:none;color:#aaa5bd;padding:7px 4px;
-font-size:10px;flex:1;
-}
+.tile{background:var(--panel);border:1px solid #382743;padding:18px;border-radius:14px}
+.tile b{display:block;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#100e1c;border-top:1px solid #382743;display:flex;justify-content:space-around;padding:8px 0;z-index:10}
+nav button{background:none;color:#aaa;padding:8px 5px;font-size:11px;flex:1}
 nav button.active{color:var(--pink)}
 nav span{display:block;font-size:20px;margin-bottom:4px}
-.progress{
-height:9px;background:#302943;border-radius:10px;overflow:hidden;
-}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan))}
-.map{
-height:270px;border-radius:15px;position:relative;
-overflow:hidden;background:
-linear-gradient(30deg,transparent 45%,#23453e 46%,#23453e 50%,transparent 51%),
-linear-gradient(120deg,#183b35,#244b40,#162e32);
-border:1px solid #45645b;
-}
-.map:after{
-content:"CARTE DE LEONIDA";
-position:absolute;bottom:12px;left:12px;
-font-size:11px;letter-spacing:3px;color:#d2e8dd;
-}
-.pin{
-position:absolute;width:15px;height:15px;
-background:#ff3030;border:3px solid white;
-border-radius:50%;box-shadow:0 0 12px red;
-}
-small.tag{color:var(--pink)}
-footer{text-align:center;color:#777;font-size:11px;padding:25px}
+#mapViewport{height:390px;overflow:hidden;border-radius:15px;border:1px solid #526c61;background:#173c34;position:relative;touch-action:none}
+#mapDrawing{width:100%;height:100%;transform-origin:center;position:relative;background:
+radial-gradient(ellipse at 80% 80%,#245044 0 16%,transparent 17%),
+linear-gradient(30deg,transparent 43%,#496d5a 44% 45%,transparent 46%),
+linear-gradient(110deg,transparent 35%,#52755d 36% 37%,transparent 38%),
+linear-gradient(160deg,transparent 60%,#42634f 61% 63%,transparent 64%),
+#1c493d;transition:transform .1s}
+.land{position:absolute;color:#d1e9d8;font-size:12px;letter-spacing:2px;text-shadow:0 1px 4px #000}
+.pin{position:absolute;width:19px;height:19px;border:3px solid white;background:#ff3030;border-radius:50%;box-shadow:0 0 15px red;transform:translate(-50%,-50%);z-index:2;padding:0}
+.mapControls{display:flex;gap:8px;margin-top:9px}
+.mapControls button{flex:1}
+#detail{display:none}
+.task{display:block;padding:12px 0;border-bottom:1px solid #33283f}
+.task input{width:auto;margin-right:10px}
+.progress{height:9px;background:#382943;border-radius:10px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan))}
 </style>
 </head>
 <body>
-
 <header>
 <small>THE ULTIMATE COMPANION</small>
 <h1>GRAND THEFT<br><span>AUTO VI</span></h1>
 <p>TON GUIDE PERSONNEL DE LEONIDA</p>
 </header>
-
 <main>
-
-<div id="home" class="section active">
+<section id="home" class="section active">
 <h2>Bienvenue dans Leonida</h2>
-<div class="card">
-<h3>GTA VI ULTIMATE GUIDE</h3>
-<p>Ton encyclopédie personnelle : missions, secrets, lieux, véhicules et découvertes.</p>
-</div>
+<div class="card"><h3>ULTIMATE GUIDE</h3><p>Explore, découvre et organise ta progression dans GTA VI.</p></div>
 <div class="grid">
-<div class="tile" onclick="show('missions')"><span>🎯</span><strong>MISSIONS</strong></div>
-<div class="tile" onclick="show('secrets')"><span>🕵️</span><strong>SECRETS</strong></div>
-<div class="tile" onclick="show('map')"><span>🗺️</span><strong>CARTE</strong></div>
-<div class="tile" onclick="show('vehicles')"><span>🚘</span><strong>VÉHICULES</strong></div>
-<div class="tile" onclick="show('easter')"><span>🥚</span><strong>EASTER EGGS</strong></div>
-<div class="tile" onclick="show('collect')"><span>💎</span><strong>COLLECTIBLES</strong></div>
+<div class="tile" onclick="show('map')">🗺️<b>CARTE</b></div>
+<div class="tile" onclick="show('missions')">🎯<b>MISSIONS</b></div>
+<div class="tile" onclick="show('secrets')">🕵️<b>SECRETS</b></div>
+<div class="tile" onclick="show('vehicles')">🚘<b>VÉHICULES</b></div>
+<div class="tile" onclick="show('easter')">🥚<b>EASTER EGGS</b></div>
+<div class="tile" onclick="show('progress')">🏆<b>PROGRESSION</b></div>
 </div>
-<h2>Ta progression</h2>
-<div class="card">
-<p id="progressText">0 élément terminé</p>
-<div class="progress"><div id="progressBar"></div></div>
-</div>
-</div>
+<div class="card"><h3>Ma progression</h3><p id="progressText">0 catégorie terminée</p><div class="progress"><div id="bar"></div></div></div>
+</section>
 
-<div id="missions" class="section">
-<h2>🎯 Missions</h2>
-<input id="searchMission" placeholder="Rechercher une mission..." oninput="filterCards('missionList',this.value)">
-<div id="missionList">
-<div class="card"><h3>Guide des missions</h3><p>Les fiches détaillées seront ajoutées avec les informations vérifiées du jeu. Aucun faux nom de mission.</p></div>
-<div class="card"><h3>Progression de l'histoire</h3><p>Retrouve ici tes missions terminées et tes notes personnelles.</p></div>
-</div>
-</div>
-
-<div id="secrets" class="section">
-<h2>🕵️ Missions secrètes</h2>
-<div class="card"><h3>Enquête sur les secrets</h3><p>Cette rubrique accueillera les missions cachées, événements rares et conditions de déclenchement confirmés.</p></div>
-<div class="card"><h3>Journal des découvertes</h3><textarea id="secretNotes" placeholder="Note ici tes découvertes..." style="width:100%;height:110px;background:#090812;color:white;border:1px solid #40334e;border-radius:10px;padding:12px"></textarea><button onclick="saveNotes()">Sauvegarder</button></div>
-</div>
-
-<div id="map" class="section">
+<section id="map" class="section">
 <h2>🗺️ Carte interactive</h2>
-<div class="map">
-<div class="pin" style="top:35%;left:45%"></div>
-<div class="pin" style="top:65%;left:72%"></div>
-<div class="pin" style="top:25%;left:75%"></div>
+<p>Carte schématique de démonstration. Les repères sont provisoires et non géolocalisés dans le jeu.</p>
+<input id="search" placeholder="Rechercher un repère..." oninput="renderPins()">
+<select id="category" onchange="renderPins()">
+<option value="all">Toutes les catégories</option>
+<option value="ville">Villes</option>
+<option value="secret">Secrets</option>
+<option value="mission">Missions</option>
+<option value="vehicule">Véhicules</option>
+</select>
+<div id="mapViewport">
+<div id="mapDrawing">
+<div class="land" style="left:35%;top:15%">LEONIDA</div>
+<div class="land" style="left:12%;top:45%">NORD</div>
+<div class="land" style="left:58%;top:72%">SUD</div>
+<div id="pins"></div>
 </div>
-<div class="card"><h3>Carte de travail</h3><p>Carte schématique provisoire. Les vrais emplacements seront ajoutés uniquement lorsqu'ils seront vérifiés.</p></div>
 </div>
+<div class="mapControls">
+<button onclick="zoom(-.2)">−</button>
+<button onclick="zoom(.2)">+</button>
+<button onclick="resetZoom()">RESET</button>
+</div>
+<div id="detail" class="card">
+<h3 id="detailTitle"></h3>
+<p id="detailDescription"></p>
+<button onclick="favorite()">☆ Ajouter aux favoris</button>
+</div>
+<div class="card"><h3>Repères</h3><div id="pinList"></div></div>
+</section>
 
-<div id="vehicles" class="section">
+<section id="missions" class="section">
+<h2>🎯 Missions</h2>
+<div class="card"><h3>Guide des missions</h3><p>Les missions confirmées seront ajoutées avec leurs conditions, objectifs et emplacements vérifiés.</p></div>
+</section>
+
+<section id="secrets" class="section">
+<h2>🕵️ Missions secrètes</h2>
+<div class="card"><h3>Journal des découvertes</h3><p>Ajoute tes propres notes.</p><textarea id="notes" placeholder="Mes découvertes..." style="width:100%;height:110px;background:#090812;color:white;padding:12px"></textarea><button onclick="saveNotes()">Sauvegarder</button></div>
+</section>
+
+<section id="vehicles" class="section">
 <h2>🚘 Véhicules</h2>
-<div class="card"><h3>Catalogue automobile</h3><p>Voitures, motos, véhicules rares et emplacements à confirmer.</p></div>
-</div>
+<div class="card"><h3>Catalogue</h3><p>Véhicules rares, voitures et motos : fiches à compléter avec des informations vérifiées.</p></div>
+</section>
 
-<div id="easter" class="section">
+<section id="easter" class="section">
 <h2>🥚 Easter Eggs</h2>
-<div class="card"><h3>Les mystères de Leonida</h3><p>Retrouve ici les références cachées, clins d'œil et mystères confirmés.</p></div>
-</div>
+<div class="card"><h3>Les mystères de Leonida</h3><p>Les découvertes confirmées seront détaillées ici, sans inventer d'indices.</p></div>
+</section>
 
-<div id="collect" class="section">
-<h2>💎 Collectibles</h2>
-<div class="card"><h3>Objets à collectionner</h3><p>Une liste de suivi sera disponible ici.</p></div>
-</div>
-
-<div id="favorites" class="section">
-<h2>⭐ Mes favoris</h2>
-<div id="favList" class="card">Aucun favori pour le moment.</div>
-</div>
-
-<div id="checklist" class="section">
-<h2>🏆 Ma progression</h2>
+<section id="progress" class="section">
+<h2>🏆 Progression</h2>
 <div class="card">
-<h3>Checklist personnelle</h3>
-<label><input type="checkbox" class="task" onchange="updateProgress()"> Missions principales</label>
-<label><input type="checkbox" class="task" onchange="updateProgress()"> Missions secondaires</label>
-<label><input type="checkbox" class="task" onchange="updateProgress()"> Missions secrètes</label>
-<label><input type="checkbox" class="task" onchange="updateProgress()"> Easter Eggs</label>
-<label><input type="checkbox" class="task" onchange="updateProgress()"> Véhicules rares</label>
-<label><input type="checkbox" class="task" onchange="updateProgress()"> Collectibles</label>
+<label class="task"><input type="checkbox" onchange="update()"> Missions principales</label>
+<label class="task"><input type="checkbox" onchange="update()"> Missions secondaires</label>
+<label class="task"><input type="checkbox" onchange="update()"> Missions secrètes</label>
+<label class="task"><input type="checkbox" onchange="update()"> Easter Eggs</label>
+<label class="task"><input type="checkbox" onchange="update()"> Véhicules rares</label>
+<label class="task"><input type="checkbox" onchange="update()"> Collectibles</label>
 </div>
-</div>
-
+<div class="card"><h3>Mes favoris</h3><div id="favorites">Aucun favori.</div></div>
+</section>
 </main>
-
 <nav>
 <button class="active" onclick="show('home',this)"><span>⌂</span>Accueil</button>
-<button onclick="show('missions',this)"><span>🎯</span>Missions</button>
 <button onclick="show('map',this)"><span>🗺️</span>Carte</button>
+<button onclick="show('missions',this)"><span>🎯</span>Missions</button>
 <button onclick="show('secrets',this)"><span>🕵️</span>Secrets</button>
-<button onclick="show('checklist',this)"><span>🏆</span>100%</button>
+<button onclick="show('progress',this)"><span>🏆</span>100%</button>
 </nav>
-
-<footer>GTA VI ULTIMATE GUIDE · FAN PROJECT · NON OFFICIEL</footer>
-
 <script>
+const places=[
+{id:1,name:"Repère de démonstration 1",category:"ville",x:30,y:35,description:"Emplacement fictif de démonstration. À remplacer par un lieu vérifié."},
+{id:2,name:"Repère de démonstration 2",category:"secret",x:68,y:25,description:"Point provisoire pour tester les fiches de secrets."},
+{id:3,name:"Repère de démonstration 3",category:"mission",x:55,y:65,description:"Point provisoire pour tester les missions."},
+{id:4,name:"Repère de démonstration 4",category:"vehicule",x:80,y:75,description:"Point provisoire pour tester les véhicules."}
+];
+let selected=null,scale=1;
 function show(id,btn){
 document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 if(btn)btn.classList.add('active');
-else document.querySelectorAll('nav button').forEach(b=>{
-if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
-});
+else [...document.querySelectorAll('nav button')].find(b=>b.getAttribute('onclick')?.includes("'"+id+"'"))?.classList.add('active');
 window.scrollTo(0,0);
 }
-function updateProgress(){
-let tasks=[...document.querySelectorAll('.task')];
-let done=tasks.filter(t=>t.checked).length;
-localStorage.setItem('gtaTasks',JSON.stringify(tasks.map(t=>t.checked)));
-document.getElementById('progressBar').style.width=(done/tasks.length*100)+'%';
+function renderPins(){
+let q=document.getElementById('search').value.toLowerCase();
+let cat=document.getElementById('category').value;
+let filtered=places.filter(p=>(p.name.toLowerCase().includes(q)||p.description.toLowerCase().includes(q))&&(cat==='all'||p.category===cat));
+document.getElementById('pins').innerHTML=filtered.map(p=>`<button class="pin" style="left:${p.x}%;top:${p.y}%" aria-label="${p.name}" onclick="selectPin(${p.id})"></button>`).join('');
+document.getElementById('pinList').innerHTML=filtered.map(p=>`<div class="task"><button onclick="selectPin(${p.id})">${p.name}</button></div>`).join('')||'Aucun repère.';
+}
+function selectPin(id){
+selected=places.find(p=>p.id===id);
+document.getElementById('detail').style.display='block';
+document.getElementById('detailTitle').textContent=selected.name;
+document.getElementById('detailDescription').textContent=selected.description;
+}
+function zoom(n){scale=Math.max(.8,Math.min(2.5,scale+n));document.getElementById('mapDrawing').style.transform=`scale(${scale})`}
+function resetZoom(){scale=1;document.getElementById('mapDrawing').style.transform='scale(1)'}
+function favorite(){
+if(!selected)return;
+let f=JSON.parse(localStorage.getItem('gtaFav')||'[]');
+if(!f.some(x=>x.id===selected.id))f.push(selected);
+localStorage.setItem('gtaFav',JSON.stringify(f));showFavorites();
+}
+function showFavorites(){
+let f=JSON.parse(localStorage.getItem('gtaFav')||'[]');
+document.getElementById('favorites').innerHTML=f.length?f.map(x=>'<p>⭐ '+x.name+'</p>').join(''):'Aucun favori.';
+}
+function update(){
+let tasks=[...document.querySelectorAll('#progress input')];
+let done=tasks.filter(x=>x.checked).length;
+localStorage.setItem('gtaProgress',JSON.stringify(tasks.map(x=>x.checked)));
+document.getElementById('bar').style.width=(done/tasks.length*100)+'%';
 document.getElementById('progressText').textContent=done+' / '+tasks.length+' catégories terminées';
 }
-function saveNotes(){
-localStorage.setItem('gtaNotes',document.getElementById('secretNotes').value);
-alert('Notes sauvegardées !');
-}
-function filterCards(id,value){
-document.querySelectorAll('#'+id+' .card').forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(value.toLowerCase())?'block':'none';
-});
-}
-let saved=JSON.parse(localStorage.getItem('gtaTasks')||'[]');
-document.querySelectorAll('.task').forEach((t,i)=>t.checked=!!saved[i]);
-document.getElementById('secretNotes').value=localStorage.getItem('gtaNotes')||'';
-updateProgress();
+function saveNotes(){localStorage.setItem('gtaNotes',document.getElementById('notes').value);alert('Notes sauvegardées !')}
+document.querySelectorAll('#progress input').forEach((x,i)=>x.checked=!!JSON.parse(localStorage.getItem('gtaProgress')||'[]')[i]);
+document.getElementById('notes').value=localStorage.getItem('gtaNotes')||'';
+renderPins();update();showFavorites();
 </script>
 </body>
 </html>
+
