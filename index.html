@@ -138,22 +138,36 @@ linear-gradient(110deg,transparent 35%,#52755d 36% 37%,transparent 38%),
 </nav>
 
 <script>
-const places=[
-{id:1,name:"Vice City",category:"region",x:70,y:35,description:"Grande métropole de Leonida, inspirée de Miami.",status:"Région présentée officiellement."},
-{id:2,name:"Leonida Keys",category:"region",x:82,y:80,description:"Archipel au sud de Leonida.",status:"Région présentée officiellement."},
-{id:3,name:"Grassrivers",category:"region",x:42,y:65,description:"Grande région de marécages.",status:"Région présentée officiellement."},
-{id:4,name:"Port Gellhorn",category:"region",x:25,y:40,description:"Ville côtière de Leonida.",status:"Région présentée officiellement."},
-{id:5,name:"Ambrosia",category:"region",x:45,y:30,description:"Zone industrielle de Leonida.",status:"Région présentée officiellement."},
-{id:6,name:"Mount Kalaga",category:"region",x:35,y:12,description:"Région naturelle et montagneuse.",status:"Région présentée officiellement."},
 
-{id:7,name:"Skunk Ape – quête de Kirk",category:"secret",x:39,y:70,description:"Une quête en plusieurs étapes liée à la créature surnommée Skunk Ape. Son point de départ est signalé à Hamlet.",status:"Quête signalée comme résolue par des guides communautaires."},
-{id:8,name:"Tour de surveillance – Gliding Man",category:"mystery",x:35,y:15,description:"Des journaux trouvés dans des tours de surveillance alimentent cette énigme.",status:"Mystère signalé comme non résolu au 22 décembre 2026."},
-{id:9,name:"OVNI – The Truth Is Out There",category:"mystery",x:28,y:42,description:"Une découverte paranormale signalée près du Starlet Motel.",status:"Découverte rapportée par des guides communautaires. Vérification indépendante nécessaire."},
-{id:10,name:"Énigmes QR",category:"mystery",x:65,y:40,description:"Des codes QR et des indices numériques ont été signalés dans Leonida.",status:"Plusieurs énigmes restent signalées comme non résolues."},
-{id:11,name:"Œufs de la tour TV",category:"easter",x:49,y:28,description:"Un clin d'œil caché signalé au sommet d'une tour de télévision.",status:"Easter egg signalé comme découvert."},
-{id:12,name:"Appartement de Dexter",category:"easter",x:72,y:37,description:"Un appartement de Vice City qui rappelle un lieu connu de la télévision.",status:"Référence supposée, non confirmée officiellement."},
-{id:13,name:"Touristes disparus",category:"secret",x:24,y:43,description:"Une enquête optionnelle signalée à partir d'affiches au Starlet Motel.",status:"Quête secrète signalée comme découverte."}
+const places=[
+{id:1,name:"Vice City",category:"region",x:70,y:35,description:"Grande métropole de Leonida.",status:"Région présentée dans les documents du jeu."},
+{id:2,name:"Leonida Keys",category:"region",x:82,y:80,description:"Archipel au sud de Leonida.",status:"Région présentée dans les documents du jeu."},
+{id:3,name:"Grassrivers",category:"region",x:42,y:65,description:"Région de marécages et de zones sauvages.",status:"Région présentée dans les documents du jeu."},
+{id:4,name:"Port Gellhorn",category:"region",x:25,y:40,description:"Ville côtière de Leonida.",status:"Région présentée dans les documents du jeu."},
+{id:5,name:"Ambrosia",category:"region",x:45,y:30,description:"Zone industrielle.",status:"Région présentée dans les documents du jeu."},
+{id:6,name:"Mount Kalaga",category:"region",x:35,y:12,description:"Région naturelle et montagneuse.",status:"Région présentée dans les documents du jeu."},
+
+{id:7,name:"Le Skunk Ape",category:"secret",x:39,y:70,description:"Créature mystérieuse des marécages, aussi appelée Mr Mangrove. Une série de rencontres est associée au personnage de Kirk.",status:"Quête documentée par des guides communautaires."},
+{id:8,name:"Les touristes disparus",category:"secret",x:24,y:43,description:"Enquête secondaire autour de personnes disparues dans le secteur de Port Gellhorn.",status:"Quête rapportée par des guides communautaires."},
+{id:9,name:"Le crabe géant",category:"mystery",x:39,y:75,description:"Un énorme crabe est associé à un ancien poste de recherche dans les marais de Pelican Valley.",status:"Découverte rapportée par plusieurs guides."},
+{id:10,name:"La Dame blanche – La Llorona",category:"mystery",x:32,y:52,description:"Apparition mystérieuse signalée sur une route du comté de Lummox.",status:"Rencontre paranormale rapportée par des guides."},
+{id:11,name:"Le bateau fantôme",category:"mystery",x:88,y:53,description:"Une apparition étrange est associée au phare de St Lucia et à ses environs.",status:"Easter egg rapporté par des guides."},
+{id:12,name:"Les gardiens du phare",category:"mystery",x:86,y:49,description:"Des silhouettes fantomatiques auraient été aperçues près du phare de St Lucia.",status:"Découverte rapportée par des guides."},
+{id:13,name:"Le chat fantôme Gomez",category:"mystery",x:33,y:25,description:"Une étrange histoire de chat noir et de cimetière pour animaux dans le secteur de Grayson.",status:"Mystère rapporté par des guides."},
+{id:14,name:"Le cimetière des animaux",category:"easter",x:31,y:23,description:"Un lieu associé à l'histoire étrange du chat Gomez.",status:"Easter egg rapporté par des guides."},
+{id:15,name:"Le Kraken",category:"mystery",x:91,y:69,description:"Une forme évoquant un monstre marin est signalée près d'une épave sous-marine.",status:"Découverte rapportée ; interprétation à vérifier."},
+{id:16,name:"Le Gliding Man",category:"mystery",x:35,y:15,description:"Énigme liée à des tours de surveillance dans la région de Mount Kalaga.",status:"Piste communautaire, résolution à vérifier."},
+{id:17,name:"Les quatre chevaux",category:"mystery",x:28,y:34,description:"Quatre statues de chevaux et une plaque ont suscité des théories sur une énigme cachée.",status:"Lieu rapporté ; théorie non confirmée."},
+{id:18,name:"Le bunker présidentiel",category:"secret",x:77,y:43,description:"Une piste mystérieuse autour d'installations souterraines et d'un ancien projet présidentiel.",status:"Découverte rapportée par des guides."},
+{id:19,name:"Les OVNI",category:"mystery",x:60,y:20,description:"Plusieurs observations et phénomènes inexpliqués sont associés à Leonida.",status:"Pistes communautaires à vérifier."},
+{id:20,name:"Le rituel de Capri",category:"mystery",x:53,y:48,description:"Un lieu abandonné associé à une scène mystérieuse et à des symboles étranges.",status:"Découverte rapportée par des guides."},
+{id:21,name:"Les codes QR",category:"mystery",x:65,y:40,description:"Des indices numériques et des codes QR sont signalés dans plusieurs endroits.",status:"Pistes communautaires ; certaines énigmes restent à vérifier."},
+{id:22,name:"Le chapeau d'Arthur Morgan",category:"easter",x:22,y:44,description:"Un objet faisant référence à Red Dead Redemption 2 aurait été repéré dans une vente d'occasion.",status:"Référence rapportée par des guides."},
+{id:23,name:"La maison des OVNI",category:"easter",x:47,y:31,description:"Une maison associée à un passionné d'OVNI et à une apparition lumineuse.",status:"Easter egg rapporté par des guides."},
+{id:24,name:"Les ruines sous-marines",category:"mystery",x:74,y:88,description:"Des structures étranges auraient été repérées au fond de la mer.",status:"Découverte rapportée ; interprétation à vérifier."},
+{id:25,name:"La tour de télévision",category:"easter",x:68,y:32,description:"Un lieu associé à des indices et à des clins d'œil cachés.",status:"Piste communautaire à vérifier."}
 ];
+
 
 let selected=null;
 
