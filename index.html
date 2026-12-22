@@ -9,41 +9,40 @@
 <style>
 :root{--bg:#090812;--panel:#171323;--pink:#ff3b9d;--cyan:#00e5e5;--muted:#aaa5bd}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:80px}
-header{padding:35px 20px 25px;background:linear-gradient(130deg,#401044,#a32b72,#10101d)}
-header small{letter-spacing:4px;color:#ffd0ec}
-h1{font-size:34px;margin:12px 0}
+body{margin:0;background:var(--bg);color:white;font-family:Arial;padding-bottom:85px}
+header{padding:30px 20px;background:linear-gradient(130deg,#401044,#a32b72,#10101d)}
+header small{letter-spacing:3px;color:#ffd0ec}
+h1{font-size:32px;margin:12px 0}
 h1 span{color:var(--pink)}
-main{padding:16px}
+main{padding:15px}
 .section{display:none}
 .section.active{display:block}
-h2{font-size:22px}
-.card{background:var(--panel);border:1px solid #352743;border-radius:15px;padding:16px;margin:12px 0}
+.card,.tile{background:var(--panel);border:1px solid #382743;border-radius:15px;padding:15px;margin:12px 0}
 .card h3{color:var(--cyan);margin-top:0}
 p{color:var(--muted);font-size:14px;line-height:1.5}
-button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px;font-weight:bold}
-input,select{width:100%;padding:13px;background:#171323;color:white;border:1px solid #49334f;border-radius:10px;margin:7px 0}
+button,input,select{font:inherit}
+button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:13px;background:var(--panel);color:white;border:1px solid #49334f;border-radius:10px;margin:7px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:var(--panel);border:1px solid #382743;padding:18px;border-radius:14px}
-.tile b{display:block;margin-top:10px}
+.tile{margin:0;cursor:pointer}
+.tile b{display:block;margin-top:8px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#100e1c;border-top:1px solid #382743;display:flex;justify-content:space-around;padding:8px 0;z-index:10}
-nav button{background:none;color:#aaa;padding:8px 5px;font-size:11px;flex:1}
+nav button{background:none;color:#aaa;padding:8px 3px;font-size:11px;flex:1}
 nav button.active{color:var(--pink)}
-nav span{display:block;font-size:20px;margin-bottom:4px}
-#mapViewport{height:390px;overflow:hidden;border-radius:15px;border:1px solid #526c61;background:#173c34;position:relative;touch-action:none}
-#mapDrawing{width:100%;height:100%;transform-origin:center;position:relative;background:
+nav span{display:block;font-size:19px;margin-bottom:4px}
+#mapViewport{height:390px;overflow:hidden;border-radius:15px;border:1px solid #526c61;background:#173c34;position:relative}
+#mapDrawing{width:100%;height:100%;position:relative;background:
 radial-gradient(ellipse at 80% 80%,#245044 0 16%,transparent 17%),
 linear-gradient(30deg,transparent 43%,#496d5a 44% 45%,transparent 46%),
 linear-gradient(110deg,transparent 35%,#52755d 36% 37%,transparent 38%),
-linear-gradient(160deg,transparent 60%,#42634f 61% 63%,transparent 64%),
-#1c493d;transition:transform .1s}
-.land{position:absolute;color:#d1e9d8;font-size:12px;letter-spacing:2px;text-shadow:0 1px 4px #000}
-.pin{position:absolute;width:19px;height:19px;border:3px solid white;background:#ff3030;border-radius:50%;box-shadow:0 0 15px red;transform:translate(-50%,-50%);z-index:2;padding:0}
-.mapControls{display:flex;gap:8px;margin-top:9px}
-.mapControls button{flex:1}
+#1c493d}
+.land{position:absolute;color:#d1e9d8;font-size:11px;letter-spacing:1px}
+.pin{position:absolute;width:22px;height:22px;border:3px solid white;background:#ff3030;border-radius:50%;box-shadow:0 0 13px red;transform:translate(-50%,-50%);padding:0;z-index:3;min-width:22px}
 #detail{display:none}
-.task{display:block;padding:12px 0;border-bottom:1px solid #33283f}
-.task input{width:auto;margin-right:10px}
+.tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#39213e;color:#ff9bce;font-size:11px;margin:3px}
+.item{padding:12px 0;border-bottom:1px solid #382743}
+.item button{width:100%;text-align:left}
+.task{display:block;padding:12px 0;border-bottom:1px solid #382743}
 .progress{height:9px;background:#382943;border-radius:10px;overflow:hidden}
 #bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan))}
 </style>
@@ -55,84 +54,80 @@ linear-gradient(160deg,transparent 60%,#42634f 61% 63%,transparent 64%),
 <p>TON GUIDE PERSONNEL DE LEONIDA</p>
 </header>
 <main>
+
 <section id="home" class="section active">
 <h2>Bienvenue dans Leonida</h2>
-<div class="card"><h3>ULTIMATE GUIDE</h3><p>Explore, découvre et organise ta progression dans GTA VI.</p></div>
+<div class="card"><h3>ULTIMATE GUIDE</h3><p>Carte, missions, secrets, mystères et découvertes de GTA VI.</p></div>
 <div class="grid">
 <div class="tile" onclick="show('map')">🗺️<b>CARTE</b></div>
 <div class="tile" onclick="show('missions')">🎯<b>MISSIONS</b></div>
-<div class="tile" onclick="show('secrets')">🕵️<b>SECRETS</b></div>
-<div class="tile" onclick="show('vehicles')">🚘<b>VÉHICULES</b></div>
+<div class="tile" onclick="show('secrets')">🕵️<b>MISSIONS SECRÈTES</b></div>
 <div class="tile" onclick="show('easter')">🥚<b>EASTER EGGS</b></div>
+<div class="tile" onclick="show('mysteries')">👽<b>MYSTÈRES</b></div>
 <div class="tile" onclick="show('progress')">🏆<b>PROGRESSION</b></div>
 </div>
-<div class="card"><h3>Ma progression</h3><p id="progressText">0 catégorie terminée</p><div class="progress"><div id="bar"></div></div></div>
+<div class="card"><h3>Ma progression</h3><p id="progressText">0 découverte terminée</p><div class="progress"><div id="bar"></div></div></div>
 </section>
 
 <section id="map" class="section">
-<h2>🗺️ Carte interactive</h2>
-<p>Carte schématique de démonstration. Les repères sont provisoires et non géolocalisés dans le jeu.</p>
-<input id="search" placeholder="Rechercher un repère..." oninput="renderPins()">
+<h2>🗺️ Carte de Leonida</h2>
+<p>Carte schématique : les positions sont indicatives et ne représentent pas des coordonnées exactes du jeu.</p>
+<input id="search" placeholder="Rechercher..." oninput="renderPins()">
 <select id="category" onchange="renderPins()">
 <option value="all">Toutes les catégories</option>
-<option value="ville">Villes</option>
-<option value="secret">Secrets</option>
-<option value="mission">Missions</option>
-<option value="vehicule">Véhicules</option>
+<option value="region">Régions</option>
+<option value="secret">Missions secrètes</option>
+<option value="easter">Easter eggs</option>
+<option value="mystery">Mystères</option>
 </select>
 <div id="mapViewport">
 <div id="mapDrawing">
-<div class="land" style="left:35%;top:15%">LEONIDA</div>
-<div class="land" style="left:12%;top:45%">NORD</div>
-<div class="land" style="left:58%;top:72%">SUD</div>
+<div class="land" style="left:40%;top:10%">LEONIDA</div>
+<div class="land" style="left:8%;top:40%">NORD</div>
+<div class="land" style="left:55%;top:78%">SUD</div>
 <div id="pins"></div>
 </div>
 </div>
-<div class="mapControls">
-<button onclick="zoom(-.2)">−</button>
-<button onclick="zoom(.2)">+</button>
-<button onclick="resetZoom()">RESET</button>
-</div>
-<div id="detail" class="card">
+<div class="card" id="detail">
 <h3 id="detailTitle"></h3>
+<span class="tag" id="detailCategory"></span>
 <p id="detailDescription"></p>
+<p id="detailStatus"></p>
 <button onclick="favorite()">☆ Ajouter aux favoris</button>
 </div>
-<div class="card"><h3>Repères</h3><div id="pinList"></div></div>
+<div class="card"><h3>Liste des repères</h3><div id="pinList"></div></div>
 </section>
 
 <section id="missions" class="section">
 <h2>🎯 Missions</h2>
-<div class="card"><h3>Guide des missions</h3><p>Les missions confirmées seront ajoutées avec leurs conditions, objectifs et emplacements vérifiés.</p></div>
+<div class="card"><h3>Missions principales</h3><p>Répertoire à compléter avec les chapitres et les missions du jeu.</p></div>
+<div class="card"><h3>Missions secondaires</h3><p>Les activités et rencontres optionnelles seront ajoutées ici.</p></div>
 </section>
 
 <section id="secrets" class="section">
 <h2>🕵️ Missions secrètes</h2>
-<div class="card"><h3>Journal des découvertes</h3><p>Ajoute tes propres notes.</p><textarea id="notes" placeholder="Mes découvertes..." style="width:100%;height:110px;background:#090812;color:white;padding:12px"></textarea><button onclick="saveNotes()">Sauvegarder</button></div>
-</section>
-
-<section id="vehicles" class="section">
-<h2>🚘 Véhicules</h2>
-<div class="card"><h3>Catalogue</h3><p>Véhicules rares, voitures et motos : fiches à compléter avec des informations vérifiées.</p></div>
+<div id="secretList"></div>
 </section>
 
 <section id="easter" class="section">
 <h2>🥚 Easter Eggs</h2>
-<div class="card"><h3>Les mystères de Leonida</h3><p>Les découvertes confirmées seront détaillées ici, sans inventer d'indices.</p></div>
+<div id="easterList"></div>
+</section>
+
+<section id="mysteries" class="section">
+<h2>👽 Mystères de Leonida</h2>
+<div id="mysteryList"></div>
 </section>
 
 <section id="progress" class="section">
 <h2>🏆 Progression</h2>
 <div class="card">
-<label class="task"><input type="checkbox" onchange="update()"> Missions principales</label>
-<label class="task"><input type="checkbox" onchange="update()"> Missions secondaires</label>
-<label class="task"><input type="checkbox" onchange="update()"> Missions secrètes</label>
-<label class="task"><input type="checkbox" onchange="update()"> Easter Eggs</label>
-<label class="task"><input type="checkbox" onchange="update()"> Véhicules rares</label>
-<label class="task"><input type="checkbox" onchange="update()"> Collectibles</label>
+<h3>Mes découvertes</h3>
+<div id="checklist"></div>
 </div>
 <div class="card"><h3>Mes favoris</h3><div id="favorites">Aucun favori.</div></div>
 </section>
+
 </main>
 <nav>
 <button class="active" onclick="show('home',this)"><span>⌂</span>Accueil</button>
@@ -141,14 +136,27 @@ linear-gradient(160deg,transparent 60%,#42634f 61% 63%,transparent 64%),
 <button onclick="show('secrets',this)"><span>🕵️</span>Secrets</button>
 <button onclick="show('progress',this)"><span>🏆</span>100%</button>
 </nav>
+
 <script>
 const places=[
-{id:1,name:"Repère de démonstration 1",category:"ville",x:30,y:35,description:"Emplacement fictif de démonstration. À remplacer par un lieu vérifié."},
-{id:2,name:"Repère de démonstration 2",category:"secret",x:68,y:25,description:"Point provisoire pour tester les fiches de secrets."},
-{id:3,name:"Repère de démonstration 3",category:"mission",x:55,y:65,description:"Point provisoire pour tester les missions."},
-{id:4,name:"Repère de démonstration 4",category:"vehicule",x:80,y:75,description:"Point provisoire pour tester les véhicules."}
+{id:1,name:"Vice City",category:"region",x:70,y:35,description:"Grande métropole de Leonida, inspirée de Miami.",status:"Région présentée officiellement."},
+{id:2,name:"Leonida Keys",category:"region",x:82,y:80,description:"Archipel au sud de Leonida.",status:"Région présentée officiellement."},
+{id:3,name:"Grassrivers",category:"region",x:42,y:65,description:"Grande région de marécages.",status:"Région présentée officiellement."},
+{id:4,name:"Port Gellhorn",category:"region",x:25,y:40,description:"Ville côtière de Leonida.",status:"Région présentée officiellement."},
+{id:5,name:"Ambrosia",category:"region",x:45,y:30,description:"Zone industrielle de Leonida.",status:"Région présentée officiellement."},
+{id:6,name:"Mount Kalaga",category:"region",x:35,y:12,description:"Région naturelle et montagneuse.",status:"Région présentée officiellement."},
+
+{id:7,name:"Skunk Ape – quête de Kirk",category:"secret",x:39,y:70,description:"Une quête en plusieurs étapes liée à la créature surnommée Skunk Ape. Son point de départ est signalé à Hamlet.",status:"Quête signalée comme résolue par des guides communautaires."},
+{id:8,name:"Tour de surveillance – Gliding Man",category:"mystery",x:35,y:15,description:"Des journaux trouvés dans des tours de surveillance alimentent cette énigme.",status:"Mystère signalé comme non résolu au 22 décembre 2026."},
+{id:9,name:"OVNI – The Truth Is Out There",category:"mystery",x:28,y:42,description:"Une découverte paranormale signalée près du Starlet Motel.",status:"Découverte rapportée par des guides communautaires. Vérification indépendante nécessaire."},
+{id:10,name:"Énigmes QR",category:"mystery",x:65,y:40,description:"Des codes QR et des indices numériques ont été signalés dans Leonida.",status:"Plusieurs énigmes restent signalées comme non résolues."},
+{id:11,name:"Œufs de la tour TV",category:"easter",x:49,y:28,description:"Un clin d'œil caché signalé au sommet d'une tour de télévision.",status:"Easter egg signalé comme découvert."},
+{id:12,name:"Appartement de Dexter",category:"easter",x:72,y:37,description:"Un appartement de Vice City qui rappelle un lieu connu de la télévision.",status:"Référence supposée, non confirmée officiellement."},
+{id:13,name:"Touristes disparus",category:"secret",x:24,y:43,description:"Une enquête optionnelle signalée à partir d'affiches au Starlet Motel.",status:"Quête secrète signalée comme découverte."}
 ];
-let selected=null,scale=1;
+
+let selected=null;
+
 function show(id,btn){
 document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
@@ -157,18 +165,29 @@ if(btn)btn.classList.add('active');
 else [...document.querySelectorAll('nav button')].find(b=>b.getAttribute('onclick')?.includes("'"+id+"'"))?.classList.add('active');
 window.scrollTo(0,0);
 }
+
+function selectPin(id){
+selected=places.find(p=>p.id===id);
+if(!selected)return;
+document.getElementById('detailTitle').textContent=selected.name;
+document.getElementById('detailCategory').textContent=label(selected.category);
+document.getElementById('detailDescription').textContent=selected.description;
+document.getElementById('detailStatus').textContent="Statut : "+selected.status;
+document.getElementById('detail').style.display='block';
+document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function label(cat){
+return {region:"Région",secret:"Mission secrète",easter:"Easter egg",mystery:"Mystère"}[cat]||cat;
+}
+
 function renderPins(){
 const q=document.getElementById('search').value.toLowerCase();
 const cat=document.getElementById('category').value;
-
-const filtered=places.filter(p=>
-(p.name.toLowerCase().includes(q) ||
-p.description.toLowerCase().includes(q)) &&
-(cat==='all' || p.category===cat)
-);
-
+const filtered=places.filter(p=>(p.name.toLowerCase().includes(q)||p.description.toLowerCase().includes(q))&&(cat==='all'||p.category===cat));
 const pins=document.getElementById('pins');
 pins.innerHTML='';
+document.getElementById('pinList').innerHTML='';
 
 filtered.forEach(p=>{
 const pin=document.createElement('button');
@@ -176,80 +195,103 @@ pin.type='button';
 pin.className='pin';
 pin.style.left=p.x+'%';
 pin.style.top=p.y+'%';
-pin.textContent='';
 pin.setAttribute('aria-label',p.name);
-
-pin.addEventListener('click',function(e){
-e.preventDefault();
-e.stopPropagation();
-selectPin(p.id);
-});
-
+pin.addEventListener('click',()=>selectPin(p.id));
 pins.appendChild(pin);
-});
 
-document.getElementById('pinList').innerHTML='';
-
-filtered.forEach(p=>{
 const line=document.createElement('div');
-line.className='task';
-
+line.className='item';
 const btn=document.createElement('button');
-btn.type='button';
-btn.textContent=p.name;
+btn.textContent='📍 '+p.name;
 btn.addEventListener('click',()=>selectPin(p.id));
-
 line.appendChild(btn);
 document.getElementById('pinList').appendChild(line);
 });
-
-if(filtered.length===0){
-document.getElementById('pinList').textContent='Aucun repère.';
+if(!filtered.length)document.getElementById('pinList').textContent='Aucun repère trouvé.';
 }
-}
-function selectPin(id){
-selected=places.find(p=>p.id===id);
 
-if(!selected)return;
-
-const detail=document.getElementById('detail');
-
-document.getElementById('detailTitle').textContent=selected.name;
-document.getElementById('detailDescription').textContent=selected.description;
-
-detail.style.display='block';
-
-setTimeout(()=>{
-detail.scrollIntoView({
-behavior:'smooth',
-block:'center'
+function makeCards(category,target){
+const container=document.getElementById(target);
+places.filter(p=>p.category===category).forEach(p=>{
+const card=document.createElement('div');
+card.className='card';
+const title=document.createElement('h3');
+title.textContent=p.name;
+const desc=document.createElement('p');
+desc.textContent=p.description;
+const status=document.createElement('p');
+status.textContent='Statut : '+p.status;
+const btn=document.createElement('button');
+btn.textContent='Voir sur la carte';
+btn.addEventListener('click',()=>{
+show('map');
+document.getElementById('search').value=p.name;
+document.getElementById('category').value=category;
+renderPins();
+selectPin(p.id);
 });
-},100);
+card.append(title,desc,status,btn);
+container.appendChild(card);
+});
 }
-function zoom(n){scale=Math.max(.8,Math.min(2.5,scale+n));document.getElementById('mapDrawing').style.transform=`scale(${scale})`}
-function resetZoom(){scale=1;document.getElementById('mapDrawing').style.transform='scale(1)'}
+
 function favorite(){
 if(!selected)return;
 let f=JSON.parse(localStorage.getItem('gtaFav')||'[]');
 if(!f.some(x=>x.id===selected.id))f.push(selected);
-localStorage.setItem('gtaFav',JSON.stringify(f));showFavorites();
+localStorage.setItem('gtaFav',JSON.stringify(f));
+showFavorites();
 }
+
 function showFavorites(){
 let f=JSON.parse(localStorage.getItem('gtaFav')||'[]');
-document.getElementById('favorites').innerHTML=f.length?f.map(x=>'<p>⭐ '+x.name+'</p>').join(''):'Aucun favori.';
+const target=document.getElementById('favorites');
+target.innerHTML='';
+if(!f.length){target.textContent='Aucun favori.';return;}
+f.forEach(x=>{
+const p=document.createElement('p');
+p.textContent='⭐ '+x.name;
+target.appendChild(p);
+});
 }
+
+function buildChecklist(){
+const target=document.getElementById('checklist');
+target.innerHTML='';
+places.filter(p=>p.category!=='region').forEach(p=>{
+const labelEl=document.createElement('label');
+labelEl.className='task';
+const cb=document.createElement('input');
+cb.type='checkbox';
+cb.checked=!!JSON.parse(localStorage.getItem('gtaDone')||'{}')[p.id];
+cb.addEventListener('change',()=>{
+let done=JSON.parse(localStorage.getItem('gtaDone')||'{}');
+done[p.id]=cb.checked;
+localStorage.setItem('gtaDone',JSON.stringify(done));
+update();
+});
+labelEl.append(cb,document.createTextNode(' '+p.name));
+target.appendChild(labelEl);
+});
+}
+
 function update(){
-let tasks=[...document.querySelectorAll('#progress input')];
-let done=tasks.filter(x=>x.checked).length;
-localStorage.setItem('gtaProgress',JSON.stringify(tasks.map(x=>x.checked)));
-document.getElementById('bar').style.width=(done/tasks.length*100)+'%';
-document.getElementById('progressText').textContent=done+' / '+tasks.length+' catégories terminées';
+let done=JSON.parse(localStorage.getItem('gtaDone')||'{}');
+let total=places.filter(p=>p.category!=='region').length;
+let count=Object.values(done).filter(Boolean).length;
+document.getElementById('bar').style.width=(count/total*100)+'%';
+document.getElementById('progressText').textContent=count+' / '+total+' découvertes terminées';
 }
-function saveNotes(){localStorage.setItem('gtaNotes',document.getElementById('notes').value);alert('Notes sauvegardées !')}
-document.querySelectorAll('#progress input').forEach((x,i)=>x.checked=!!JSON.parse(localStorage.getItem('gtaProgress')||'[]')[i]);
-document.getElementById('notes').value=localStorage.getItem('gtaNotes')||'';
-renderPins();update();showFavorites();
+
+makeCards('secret','secretList');
+makeCards('easter','easterList');
+makeCards('mystery','mysteryList');
+renderPins();
+buildChecklist();
+update();
+showFavorites();
 </script>
 </body>
 </html>
+
 
