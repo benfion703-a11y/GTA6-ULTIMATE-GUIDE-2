@@ -30,14 +30,61 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#100e1c;border-top:1px sol
 nav button{background:none;color:#aaa;padding:8px 3px;font-size:11px;flex:1}
 nav button.active{color:var(--pink)}
 nav span{display:block;font-size:19px;margin-bottom:4px}
-#mapViewport{height:390px;overflow:hidden;border-radius:15px;border:1px solid #526c61;background:#173c34;position:relative}
-#mapDrawing{width:100%;height:100%;position:relative;background:
-radial-gradient(ellipse at 80% 80%,#245044 0 16%,transparent 17%),
-linear-gradient(30deg,transparent 43%,#496d5a 44% 45%,transparent 46%),
-linear-gradient(110deg,transparent 35%,#52755d 36% 37%,transparent 38%),
-#1c493d}
-.land{position:absolute;color:#d1e9d8;font-size:11px;letter-spacing:1px}
-.pin{position:absolute;width:22px;height:22px;border:3px solid white;background:#ff3030;border-radius:50%;box-shadow:0 0 13px red;transform:translate(-50%,-50%);padding:0;z-index:3;min-width:22px}
+
+#mapViewport{
+  height:520px;
+  overflow:hidden;
+  border-radius:16px;
+  border:2px solid #c9b58d;
+  background:#a9d5df;
+  position:relative;
+  box-shadow:0 8px 30px #0008;
+}
+#mapDrawing{
+  width:100%;
+  height:100%;
+  position:relative;
+  overflow:hidden;
+  background:#a9d5df;
+}
+.map-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.map-art svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.land{
+  position:absolute;
+  color:#514936;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  text-shadow:0 1px 2px #fff;
+  pointer-events:none;
+}
+.pin{
+  position:absolute;
+  width:19px;
+  height:19px;
+  border:3px solid white;
+  background:#e5222e;
+  border-radius:50%;
+  box-shadow:0 0 0 3px #a91520,0 0 15px #e5222e;
+  transform:translate(-50%,-50%);
+  padding:0;
+  z-index:3;
+  min-width:19px;
+  cursor:pointer;
+}
+.pin:active{
+  transform:translate(-50%,-50%) scale(1.4);
+}
+
 #detail{display:none}
 .tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#39213e;color:#ff9bce;font-size:11px;margin:3px}
 .item{padding:12px 0;border-bottom:1px solid #382743}
