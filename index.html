@@ -202,7 +202,26 @@ const places=[
 {id:5,name:"Ambrosia",category:"region",x:41.52,y:37.87,description:"Zone industrielle.",status:"Région présentée dans les documents du jeu."},
 {id:6,name:"Mount Kalaga",category:"region",x:39.53,y:30.56,description:"Région naturelle et montagneuse.",status:"Région présentée dans les documents du jeu."},
 
-{id:7,name:"Le Skunk Ape",category:"secret",x:39,y:70,description:"Créature mystérieuse des marécages, aussi appelée Mr Mangrove. Une série de rencontres est associée au personnage de Kirk.",status:"Quête documentée par des guides communautaires."},
+{
+id:7,
+name:"Le Skunk Ape – L'enquête de Kirk",
+category:"secret",
+x:39,
+y:70,
+description:"Une enquête en plusieurs étapes autour d'une créature mystérieuse surnommée Skunk Ape ou Mr Mangrove. Kirk est au centre de cette aventure.",
+status:"Quête en trois parties rapportée comme résolue.",
+start:"Affiche de Kirk au bar Skeeter's, à Hamlet.",
+conditions:"Disponible dès le chapitre 1. La première piste est signalée de nuit.",
+steps:[
+"1. Se rendre au bar Skeeter's, à Hamlet.",
+"2. Repérer et examiner l'affiche de Kirk.",
+"3. Suivre les indices liés aux effigies dans la région de Pelican Valley.",
+"4. Poursuivre l'enquête au fil des rencontres.",
+"5. Revenir pour la dernière recherche près de Cottonmouth Lake avec Lucia, après le chapitre 1."
+],
+reward:"Découverte de l'histoire de la créature et conclusion de la quête de Kirk.",
+verification:"Quête rapportée comme résolue par les guides communautaires."
+},
 {id:8,name:"Les touristes disparus",category:"secret",x:24,y:43,description:"Enquête secondaire autour de personnes disparues dans le secteur de Port Gellhorn.",status:"Quête rapportée par des guides communautaires."},
 {id:9,name:"Le crabe géant",category:"mystery",x:39,y:75,description:"Un énorme crabe est associé à un ancien poste de recherche dans les marais de Pelican Valley.",status:"Découverte rapportée par plusieurs guides."},
 {id:10,name:"La Dame blanche – La Llorona",category:"mystery",x:32,y:52,description:"Apparition mystérieuse signalée sur une route du comté de Lummox.",status:"Rencontre paranormale rapportée par des guides."},
