@@ -539,15 +539,45 @@ function renderPins(){
 
 function makeCards(category,target){
 const container=document.getElementById(target);
+container.innerHTML='';
+
 places.filter(p=>p.category===category).forEach(p=>{
 const card=document.createElement('div');
 card.className='card';
+
 const title=document.createElement('h3');
 title.textContent=p.name;
-const desc=document.createElement('p');
-desc.textContent=p.description;
-const status=document.createElement('p');
-status.textContent='Statut : '+p.status;
+card.appendChild(title);
+
+function addDetail(label,value){
+if(!value)return;
+const h=document.createElement('p');
+h.innerHTML='<strong>'+label+'</strong>';
+card.appendChild(h);
+
+if(Array.isArray(value)){
+const ul=document.createElement('ol');
+value.forEach(step=>{
+const li=document.createElement('li');
+li.textContent=step.replace(/^\d+\.\s*/,'');
+li.style.margin='9px 0';
+ul.appendChild(li);
+});
+card.appendChild(ul);
+}else{
+const content=document.createElement('p');
+content.textContent=value;
+card.appendChild(content);
+}
+}
+
+addDetail('📖 Histoire',p.description);
+addDetail('📍 Départ',p.start);
+addDetail('🔎 Conditions',p.conditions);
+addDetail('🧭 Déroulement',p.steps);
+addDetail('🏆 Conclusion',p.reward);
+addDetail('ℹ️ Fiabilité',p.verification||p.status);
+
 const btn=document.createElement('button');
 btn.textContent='Voir sur la carte';
 btn.addEventListener('click',()=>{
@@ -557,7 +587,7 @@ document.getElementById('category').value=category;
 renderPins();
 selectPin(p.id);
 });
-card.append(title,desc,status,btn);
+card.appendChild(btn);
 container.appendChild(card);
 });
 }
