@@ -251,6 +251,47 @@ gameMap.setView([-512, 512], 0);
 const pinLayer = L.layerGroup().addTo(gameMap);
 let selected=null;
 let detailedLocations=[];
+  // NOMS DES QUARTIERS ET DES DISTRICTS
+const districtLabelLayer = L.layerGroup().addTo(gameMap);
+
+fetch(BASE + "/data/labels.json")
+.then(response => response.json())
+.then(labels => {
+  labels.forEach(place => {
+    const icon = L.divIcon({
+      className: '',
+      html: `<div style="
+        color:#ffffff;
+        font-size:14px;
+        font-weight:bold;
+        white-space:nowrap;
+        text-shadow:2px 2px 3px #000, -1px -1px 3px #000;
+        text-align:center;
+      ">${place.name}</div>`,
+      iconSize:[170,28],
+      iconAnchor:[85,14]
+    });
+
+    L.marker([-place.y, place.x], {
+      icon:icon,
+      interactive:false
+    }).addTo(districtLabelLayer);
+  });
+
+  updateDistrictLabels();
+})
+.catch(error => console.log("Erreur des noms :",error));
+
+function updateDistrictLabels(){
+  const visible = gameMap.getZoom() >= 1;
+
+  districtLabelLayer.eachLayer(marker => {
+    const element = marker.getElement();
+    if(element) element.style.display = visible ? "block" : "none";
+  });
+}
+
+gameMap.on('zoomend', updateDistrictLabels);
 
 
 function show(id,btn){
