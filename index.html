@@ -1089,6 +1089,12 @@ card.appendChild(content);
 addDetail('📖 Histoire',p.description);
 addDetail('📍 Départ',p.start);
 addDetail('🔎 Conditions',p.conditions);
+addDetail('🧩 Indices à découvrir',p.clues);
+
+if(p.investigation){
+  addDetail('🔬 '+p.investigation.title,p.investigation.steps);
+  addDetail('📝 Note',p.investigation.note);
+}
 addDetail('🧭 Déroulement',p.steps);
 addDetail('🏆 Conclusion',p.reward);
 addDetail('ℹ️ Fiabilité',p.verification||p.status);
