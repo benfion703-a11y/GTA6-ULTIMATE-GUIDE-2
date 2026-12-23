@@ -292,6 +292,73 @@ function updateDistrictLabels(){
 }
 
 gameMap.on('zoomend', updateDistrictLabels);
+  // NOMS DES LIEUX AU ZOOM RAPPROCHE
+const placeLabelLayer = L.layerGroup().addTo(gameMap);
+let allPlaces = [];
+
+fetch(BASE + "/data/places.json")
+.then(response => response.json())
+.then(data => {
+  allPlaces = data;
+  updatePlaceLabels();
+})
+.catch(error => console.log("Erreur des lieux :", error));
+
+function updatePlaceLabels() {
+  placeLabelLayer.clearLayers();
+
+  if (gameMap.getZoom() < 4) return;
+
+  const bounds = gameMap.getBounds();
+  const center = gameMap.getCenter();
+
+  const visiblePlaces = allPlaces
+    .filter(p =>
+      p.name &&
+      Number.isFinite(Number(p.x)) &&
+      Number.isFinite(Number(p.y)) &&
+      bounds.contains([-Number(p.y), Number(p.x)])
+    )
+    .sort((a, b) =>
+      gameMap.distance(
+        center, [-Number(a.y), Number(a.x)]
+      ) -
+      gameMap.distance(
+        center, [-Number(b.y), Number(b.x)]
+      )
+    )
+    .slice(0, 80);
+
+  visiblePlaces.forEach(place => {
+    const element = document.createElement("div");
+    element.textContent = place.name;
+    element.style.cssText = `
+      color:#ffffff;
+      font-size:11px;
+      font-weight:bold;
+      white-space:nowrap;
+      text-shadow:2px 2px 3px #000;
+      background:#090812bb;
+      border:1px solid #00e5e566;
+      border-radius:5px;
+      padding:3px 5px;
+    `;
+
+    const icon = L.divIcon({
+      className:"",
+      html:element,
+      iconSize:[150,24],
+      iconAnchor:[75,12]
+    });
+
+    L.marker(
+      [-Number(place.y), Number(place.x)],
+      {icon:icon, interactive:false}
+    ).addTo(placeLabelLayer);
+  });
+}
+
+gameMap.on("zoomend moveend", updatePlaceLabels);
 
 
 function show(id,btn){
