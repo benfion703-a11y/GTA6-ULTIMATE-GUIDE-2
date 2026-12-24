@@ -2241,6 +2241,18 @@ function selectPin(id){
     "Zone générale à préciser : aucune localisation détaillée vérifiée pour cette fiche.";
 
   locationBox.appendChild(locationText);
+  
+  const searchTitle=document.createElement('h3');
+  searchTitle.textContent='🧭 Comment retrouver ce lieu';
+  locationBox.appendChild(searchTitle);
+
+  const searchText=document.createElement('p');
+  searchText.textContent=
+    selected.directions ||
+    selected.hint ||
+    "Aucune indication vérifiée disponible pour le moment.";
+  locationBox.appendChild(searchText);
+
 
 
   const tutorial=document.getElementById('detailTutorial');
