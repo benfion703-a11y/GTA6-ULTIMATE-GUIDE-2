@@ -2200,6 +2200,11 @@ function selectPin(id){
 
   function addTutorial(title,content){
     if(!content)return;
+      const precision =
+    selected.category === "region" ? "Zone géographique" :
+    selected.verification?.includes("fan-made") ||
+    selected.status?.includes("fan-made") ? "Emplacement fictif / non vérifié" :
+    "Emplacement à vérifier";
 
     const section=document.createElement('div');
     section.style.cssText=
