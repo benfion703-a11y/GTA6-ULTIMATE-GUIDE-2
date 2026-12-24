@@ -2279,6 +2279,7 @@ return {region:"Région",secret:"Mission secrète",easter:"Easter egg",mystery:"
 }
 
 
+
 function renderPins(){
   const q=document.getElementById('search').value.toLowerCase();
   const cat=document.getElementById('category').value;
@@ -2298,11 +2299,25 @@ function renderPins(){
       p.x/100*1024
     ];
 
+    const status=(p.verification||p.status||'').toLowerCase();
+
+    let markerColor='#ff9f43';
+
+    if(status.includes('fan-made') || status.includes('fictif')){
+      markerColor='#b56cff';
+    }else if(
+      status.includes('confirmé') ||
+      status.includes('confirmed') ||
+      status.includes('officiel')
+    ){
+      markerColor='#35d07f';
+    }
+
     const marker=L.circleMarker(position,{
-      radius:8,
+      radius:9,
       color:'#ffffff',
-      weight:3,
-      fillColor:'#ff3b9d',
+      weight:2,
+      fillColor:markerColor,
       fillOpacity:1
     });
 
@@ -2315,6 +2330,7 @@ function renderPins(){
 
     const btn=document.createElement('button');
     btn.textContent='📍 '+p.name;
+    btn.style.borderLeft='5px solid '+markerColor;
 
     btn.addEventListener('click',()=>{
       gameMap.setView(position,2);
@@ -2330,6 +2346,7 @@ function renderPins(){
     document.getElementById('pinList').textContent='Aucun repère trouvé.';
   }
 }
+
 
   
 
