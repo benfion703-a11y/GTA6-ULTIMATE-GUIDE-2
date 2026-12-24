@@ -2190,70 +2190,70 @@ function selectPin(id){
   selected=places.find(p=>p.id===id);
   if(!selected)return;
 
+  const precision =
+    selected.category==="region" ? "Zone géographique" :
+    (selected.verification||selected.status||"").toLowerCase().includes("fan-made")
+    ? "Emplacement fictif / non vérifié"
+    : "Emplacement à vérifier";
+
   document.getElementById('detailTitle').textContent=selected.name;
   document.getElementById('detailCategory').textContent=label(selected.category);
-    document.getElementById('detailPrecision').textContent =
-    "📍 Précision : " + precision;
   document.getElementById('detailDescription').textContent=selected.description;
   document.getElementById('detailStatus').textContent=
     "Statut : "+(selected.verification||selected.status||"À vérifier");
-    const tutorial=document.getElementById('detailTutorial');
-  tutorial.innerHTML='';
 
-  function addTutorial(title,content){
-    if(!content)return;
-      const precision =
-    selected.category === "region" ? "Zone géographique" :
-    selected.verification?.includes("fan-made") ||
-    selected.status?.includes("fan-made") ? "Emplacement fictif / non vérifié" :
-    "Emplacement à vérifier";
+  let precisionBox=document.getElementById('detailPrecision');
+  if(!precisionBox){
+    precisionBox=document.createElement('div');
+    precisionBox.id='detailPrecision';
+    document.getElementById('detailCategory').after(precisionBox);
+  }
+  precisionBox.textContent="📍 Précision : "+precision;
 
-    const section=document.createElement('div');
-    section.style.cssText=
-      "margin-top:14px;padding:12px;background:#171323;border-radius:10px;";
+  const tutorial=document.getElementById('detailTutorial');
+  if(tutorial){
+    tutorial.innerHTML='';
 
-    const heading=document.createElement('h3');
-    heading.textContent=title;
-    section.appendChild(heading);
+    function addTutorial(title,content){
+      if(!content)return;
 
-    if(Array.isArray(content)){
-      const list=document.createElement('ol');
+      const section=document.createElement('div');
+      section.style.cssText="margin-top:14px;padding:12px;background:#171323;border-radius:10px;";
 
-      content.forEach(step=>{
-        const item=document.createElement('li');
-        item.textContent=step;
-        item.style.margin="10px 0";
-        list.appendChild(item);
-      });
+      const heading=document.createElement('h3');
+      heading.textContent=title;
+      section.appendChild(heading);
 
-      section.appendChild(list);
-    }else{
-      const paragraph=document.createElement('p');
-      paragraph.textContent=content;
-      section.appendChild(paragraph);
+      if(Array.isArray(content)){
+        const list=document.createElement('ol');
+        content.forEach(step=>{
+          const item=document.createElement('li');
+          item.textContent=step;
+          item.style.margin="10px 0";
+          list.appendChild(item);
+        });
+        section.appendChild(list);
+      }else{
+        const paragraph=document.createElement('p');
+        paragraph.textContent=content;
+        section.appendChild(paragraph);
+      }
+      tutorial.appendChild(section);
     }
 
-    tutorial.appendChild(section);
+    addTutorial('📍 Départ',selected.start);
+    addTutorial('🔎 Conditions',selected.conditions);
+    addTutorial('🧩 Indices',selected.clues);
+
+    if(selected.investigation){
+      addTutorial('🧭 '+selected.investigation.title,selected.investigation.steps);
+      addTutorial('📝 Notes',selected.investigation.note);
+    }
+
+    addTutorial('📋 Déroulement',selected.steps);
+    addTutorial('🏆 Récompense',selected.reward);
+    addTutorial('ℹ️ Fiabilité',selected.verification||selected.status);
   }
-
-  addTutorial('📍 Départ',selected.start);
-  addTutorial('🔎 Conditions',selected.conditions);
-  addTutorial('🧩 Indices',selected.clues);
-
-  if(selected.investigation){
-    addTutorial(
-      '🧭 '+selected.investigation.title,
-      selected.investigation.steps
-    );
-    addTutorial('📝 Notes',selected.investigation.note);
-  }
-
-  addTutorial('📋 Déroulement',selected.steps);
-  addTutorial('🏆 Récompense',selected.reward);
-  addTutorial(
-    'ℹ️ Fiabilité',
-    selected.verification||selected.status
-  );
 
   document.getElementById('detail').style.display='block';
 
@@ -2266,10 +2266,7 @@ function selectPin(id){
 
   setTimeout(()=>{
     gameMap.invalidateSize();
-    gameMap.flyTo(position,4,{
-      animate:true,
-      duration:1.2
-    });
+    gameMap.flyTo(position,4,{animate:true,duration:1.2});
     document.getElementById('detail').scrollIntoView({
       behavior:'smooth',
       block:'center'
