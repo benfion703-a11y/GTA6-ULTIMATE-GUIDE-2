@@ -2192,6 +2192,8 @@ function selectPin(id){
 
   document.getElementById('detailTitle').textContent=selected.name;
   document.getElementById('detailCategory').textContent=label(selected.category);
+    document.getElementById('detailPrecision').textContent =
+    "📍 Précision : " + precision;
   document.getElementById('detailDescription').textContent=selected.description;
   document.getElementById('detailStatus').textContent=
     "Statut : "+(selected.verification||selected.status||"À vérifier");
