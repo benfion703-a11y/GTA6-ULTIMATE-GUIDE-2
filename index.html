@@ -2186,14 +2186,35 @@ window.scrollTo(0,0);
 }
 
 function selectPin(id){
-selected=places.find(p=>p.id===id);
-if(!selected)return;
-document.getElementById('detailTitle').textContent=selected.name;
-document.getElementById('detailCategory').textContent=label(selected.category);
-document.getElementById('detailDescription').textContent=selected.description;
-document.getElementById('detailStatus').textContent="Statut : "+selected.status;
-document.getElementById('detail').style.display='block';
-document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'center'});
+  selected=places.find(p=>p.id===id);
+  if(!selected)return;
+
+  document.getElementById('detailTitle').textContent=selected.name;
+  document.getElementById('detailCategory').textContent=label(selected.category);
+  document.getElementById('detailDescription').textContent=selected.description;
+  document.getElementById('detailStatus').textContent=
+    "Statut : "+(selected.verification||selected.status||"À vérifier");
+
+  document.getElementById('detail').style.display='block';
+
+  const position=[
+    -(selected.y/100*1024),
+    selected.x/100*1024
+  ];
+
+  show('map');
+
+  setTimeout(()=>{
+    gameMap.invalidateSize();
+    gameMap.flyTo(position,4,{
+      animate:true,
+      duration:1.2
+    });
+    document.getElementById('detail').scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+  },200);
 }
 
 function label(cat){
