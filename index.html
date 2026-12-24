@@ -2216,6 +2216,32 @@ function selectPin(id){
     document.getElementById('detailCategory').after(precisionBox);
   }
   precisionBox.textContent="📍 Précision : "+precision;
+  
+  let locationBox=document.getElementById('detailLocation');
+
+  if(!locationBox){
+    locationBox=document.createElement('div');
+    locationBox.id='detailLocation';
+    precisionBox.after(locationBox);
+  }
+
+  locationBox.style.cssText=
+    "margin-top:10px;padding:12px;background:#171323;border-radius:10px;";
+
+  locationBox.innerHTML='';
+
+  const locationTitle=document.createElement('h3');
+  locationTitle.textContent='📍 Localisation détaillée';
+  locationBox.appendChild(locationTitle);
+
+  const locationText=document.createElement('p');
+  locationText.textContent=
+    selected.location ||
+    selected.area ||
+    "Zone générale à préciser : aucune localisation détaillée vérifiée pour cette fiche.";
+
+  locationBox.appendChild(locationText);
+
 
   const tutorial=document.getElementById('detailTutorial');
   if(tutorial){
