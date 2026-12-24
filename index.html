@@ -2195,6 +2195,58 @@ function selectPin(id){
   document.getElementById('detailDescription').textContent=selected.description;
   document.getElementById('detailStatus').textContent=
     "Statut : "+(selected.verification||selected.status||"À vérifier");
+    const tutorial=document.getElementById('detailTutorial');
+  tutorial.innerHTML='';
+
+  function addTutorial(title,content){
+    if(!content)return;
+
+    const section=document.createElement('div');
+    section.style.cssText=
+      "margin-top:14px;padding:12px;background:#171323;border-radius:10px;";
+
+    const heading=document.createElement('h3');
+    heading.textContent=title;
+    section.appendChild(heading);
+
+    if(Array.isArray(content)){
+      const list=document.createElement('ol');
+
+      content.forEach(step=>{
+        const item=document.createElement('li');
+        item.textContent=step;
+        item.style.margin="10px 0";
+        list.appendChild(item);
+      });
+
+      section.appendChild(list);
+    }else{
+      const paragraph=document.createElement('p');
+      paragraph.textContent=content;
+      section.appendChild(paragraph);
+    }
+
+    tutorial.appendChild(section);
+  }
+
+  addTutorial('📍 Départ',selected.start);
+  addTutorial('🔎 Conditions',selected.conditions);
+  addTutorial('🧩 Indices',selected.clues);
+
+  if(selected.investigation){
+    addTutorial(
+      '🧭 '+selected.investigation.title,
+      selected.investigation.steps
+    );
+    addTutorial('📝 Notes',selected.investigation.note);
+  }
+
+  addTutorial('📋 Déroulement',selected.steps);
+  addTutorial('🏆 Récompense',selected.reward);
+  addTutorial(
+    'ℹ️ Fiabilité',
+    selected.verification||selected.status
+  );
 
   document.getElementById('detail').style.display='block';
 
