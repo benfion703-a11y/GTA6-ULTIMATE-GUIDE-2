@@ -107,6 +107,22 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 .task{display:block;padding:12px 0;border-bottom:1px solid #382743}
 .progress{height:9px;background:#382943;border-radius:10px;overflow:hidden}
 #bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan))}
+  header{
+  position:relative;
+  border:3px solid transparent;
+  border-radius:14px;
+  background:
+    linear-gradient(#090812,#090812) padding-box,
+    linear-gradient(90deg,#ff3b9d,#ff8a36,#00d9ff,#ff3b9d) border-box;
+  background-size:100% 100%,300% 300%;
+  animation:gtaBorder 5s linear infinite;
+  box-shadow:0 0 15px #ff3b9d88,0 0 25px #ff8a3666;
+}
+
+@keyframes gtaBorder{
+  0%{background-position:0 0,0% 50%}
+  100%{background-position:0 0,300% 50%}
+}
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
