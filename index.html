@@ -10,7 +10,18 @@
 :root{--bg:#090812;--panel:#171323;--pink:#ff3b9d;--cyan:#00e5e5;--muted:#aaa5bd}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:white;font-family:Arial;padding-bottom:85px}
-header{padding:30px 20px;background:linear-gradient(130deg,#401044,#a32b72,#10101d)}
+header{
+  padding:30px 20px;
+  min-height:300px;
+  background:
+    linear-gradient(130deg,#09081288,#40104466),
+    url("https://i.postimg.cc/CMCpm1qG/AF6EA751-E178-4614-BC36-A1F484FA7C45.png");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
 header small{letter-spacing:3px;color:#ffd0ec}
 h1{font-size:32px;margin:12px 0}
 h1 span{color:var(--pink)}
