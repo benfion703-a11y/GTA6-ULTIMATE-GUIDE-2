@@ -2555,6 +2555,17 @@ showFavorites();
   console.log("GTA VI GUIDE : JavaScript actif");
 </script>
 </body>
+  <script>
+setTimeout(() => {
+  const splash = document.getElementById('splashScreen');
+  splash.style.opacity = '0';
+  splash.style.transition = 'opacity 0.8s ease';
+
+  setTimeout(() => {
+    splash.style.display = 'none';
+  }, 800);
+}, 2500);
+</script>
 </html>
 
 
