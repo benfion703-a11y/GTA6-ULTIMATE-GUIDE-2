@@ -1,1 +1,19 @@
 
+{
+  "name": "GTA VI Ultimate Guide",
+  "short_name": "GTA VI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090812",
+  "theme_color": "#ff3b9d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/cCVgmGLk/65061AC8-4317-4F6F-A5F9-8B93738AEE52.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
+
